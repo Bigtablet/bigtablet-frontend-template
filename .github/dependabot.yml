@@ -11,7 +11,6 @@ updates:
     target-branch: "develop"
     commit-message:
       prefix: "config"
-      include: "scope"
     labels: ["dependencies", "dependabot"]
     reviewers:
       - qtaghdi
@@ -28,7 +27,6 @@ updates:
     target-branch: "develop"
     commit-message:
       prefix: "deploy"
-      include: "scope"
     labels: ["dependencies", "dependabot"]
     reviewers:
       - qtaghdi
