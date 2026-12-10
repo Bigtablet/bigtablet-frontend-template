@@ -11,8 +11,7 @@ src/
 ├── entities/     # 도메인 데이터 (CRUD + 스키마)
 ├── features/     # 사용자 액션 (폼, mutation, 검색)
 ├── widgets/      # 페이지 섹션 UI (도메인 UI 조합)
-├── processes/    # 복합 cross-feature 플로우 (필요시)
-└── i18n/         # 다국어 설정
+└── processes/    # 복합 cross-feature 플로우 (필요시)
 ```
 
 ### Layer 의존성 규칙
@@ -38,21 +37,18 @@ Next.js App Router 기반 페이지와 레이아웃을 담당합니다.
 ```
 app/
 ├── layout.tsx              # 루트 레이아웃
-├── page.tsx                # 루트 페이지 (리다이렉트)
-├── (auth)/                 # 인증 라우트 그룹
-│   ├── signin/page.tsx
-│   └── signup/page.tsx
-└── (dashboard)/            # 대시보드 라우트 그룹
-    ├── main/page.tsx
-    └── payment/page.tsx
+├── page.tsx                # 루트 페이지 (Welcome 화면)
+└── sign-in/page.tsx        # 로그인 예시
 ```
+
+템플릿에는 이 둘만 들어 있습니다. 라우트 그룹(`(auth)/`, `(dashboard)/`)은 필요할 때 만듭니다.
 
 | 파일 | 역할 |
 | --- | --- |
 | `page.tsx` | Server Component, URL 파라미터 검증, 데이터 존재 확인 |
 | `layout.tsx` | 공통 레이아웃, Provider 설정 |
-| `error.tsx` | 에러 바운더리 |
-| `page.module.scss` | 페이지 전용 스타일 |
+| `error.tsx` | 에러 바운더리 (템플릿 미포함, 필요할 때 추가) |
+| `style.module.scss` | 페이지 전용 스타일 (design-system 템플릿. shadcn 템플릿은 Tailwind) |
 
 ## shared/ — 공통 기반 레이어
 
@@ -60,25 +56,23 @@ app/
 
 ```
 shared/
-├── constants/          # 앱 전역 상수
-├── hooks/              # 공통 훅 (pagination, navigation 등)
+├── hooks/              # 공통 훅
+│   ├── error/          # use-api-error
+│   └── next/           # next/navigation 래퍼
 ├── libs/               # 라이브러리 래퍼 및 유틸리티
 │   ├── api/
 │   │   ├── axios/      # Axios 인스턴스, 인터셉터, 에러 처리
 │   │   ├── cookie/     # 토큰 쿠키 관리
 │   │   ├── gcp/        # GCP 업로드 API + 훅
+│   │   ├── query/      # QueryClient, MutationCache (에러 핸들링)
+│   │   ├── toast/      # ToastBridge (design-system 템플릿만. shadcn 은 sonner 직접 호출)
 │   │   └── zod/        # Zod 파싱 유틸 (getParsed 등)
-│   ├── i18n/           # next-intl 설정
 │   ├── modal/          # 전역 모달 시스템
-│   ├── query/          # MutationCache (에러 핸들링)
-│   ├── storage/        # localStorage 래퍼
-│   └── toast/          # ToastBridge (전역 토스트)
-├── schema/             # 공통 스키마 (에러, 응답 등)
-├── types/              # 전역 타입 선언
-└── ui/                 # 공통 UI 컴포넌트
-    ├── custom-suspense/
-    └── error-fallback/
+│   └── ui/             # date · portal · scroll · text (shadcn 템플릿은 + cn.ts)
+└── schema/             # 공통 스키마 (error, response)
 ```
+
+`shared/ui/` 는 템플릿에 없습니다. shadcn 템플릿은 `npx shadcn add` 때 생깁니다.
 
 ## entities/ — 도메인 레이어
 
@@ -94,28 +88,22 @@ entities/<domain>/
 
 **주의:** entities에는 `model/` 폴더를 사용하지 않습니다. 타입은 `schema/`, 로직은 `util/`에 배치합니다.
 
-### 현재 도메인 목록
+### 템플릿에 들어 있는 도메인
 
 | Domain | 설명 | 하위 구조 |
 | --- | --- | --- |
-| `signin` | 인증 (로그인/토큰) | `api/`, `schema/`, `constants/`, `util/` |
-| `member` | 멤버 정보 | `api/`, `schema/`, `util/` |
-| `organization` | 조직 관리 | `api/`, `schema/`, `util/` |
-| `user` | 사용자 (결제 상태 등) | `api/`, `schema/`, `util/` |
-| `billing` | 결제/구독 | `api/`, `constants/` |
+| `sign-in` | 인증 (로그인/토큰) | `api/`, `schema/`, `constants/` |
 
 ### Entity 예시
 
 ```
-entities/signin/
+entities/sign-in/
 ├── api/
-│   └── signin.api.ts         # postSigninApi, postSignupApi 등
+│   └── sign-in.api.ts         # signinApi, refreshApi
 ├── schema/
-│   └── signin.schema.ts      # Zod 스키마 + 추론 타입
-├── constants/
-│   └── signin.constants.ts   # TOKEN 키, 검증 패턴 등
-└── util/
-    └── signin.util.ts        # validateSignin, extractTokens 등
+│   └── sign-in.schema.ts      # Zod 스키마 + 추론 타입
+└── constants/
+    └── sign-in.constants.ts   # TOKEN 키
 ```
 
 ## features/ — 액션 레이어
@@ -135,8 +123,8 @@ features/<feature>/
 | 타입 | 위치 | 파일명 예시 |
 | --- | --- | --- |
 | `useQuery`, `useSuspenseQuery` | `query/` | `member.query.ts` |
-| `useMutation` | `mutation/` | `signin.mutation.ts` |
-| 비즈니스 로직 훅 | `model/` | `use-signin.ts` |
+| `useMutation` | `mutation/` | `sign-in.mutation.ts` |
+| 비즈니스 로직 훅 | `model/` | `use-sign-in.ts` |
 | Query/Mutation 키 | 각 폴더의 `keys.ts` | `query/keys.ts` |
 
 ### model/ 구조 규칙
@@ -146,25 +134,18 @@ features/<feature>/
 - 유틸 함수도 `model/`에 배치 가능 (`*.util.ts`)
 
 ```
-features/signin/model/
-├── index.ts
-├── use-signin.ts                 # 로그인 통합 훅
-├── use-signin-form.ts            # 폼 상태 관리
-├── use-signin-submit.ts          # 제출 로직
-├── use-forgot-password.ts        # 비밀번호 찾기
-└── forgot-password.store.ts      # Zustand store
+# 템플릿에는 use-sign-in.ts 하나만 있습니다. 아래는 기능이 커졌을 때의 배치 예시입니다.
+features/sign-in/model/
+├── use-sign-in.ts                # 로그인 통합 훅
+├── use-sign-in-form.ts           # 폼 상태 관리
+└── use-forgot-password.store.ts  # Zustand store
 ```
 
-### 현재 Feature 목록
+### 템플릿에 들어 있는 Feature
 
 | Feature | 설명 | 하위 구조 |
 | --- | --- | --- |
-| `signin` | 로그인 | `model/`, `mutation/`, `ui/` |
-| `signup` | 회원가입 | `model/`, `ui/` |
-| `organization` | 조직 생성/관리 | `model/`, `mutation/`, `query/`, `ui/` |
-| `member` | 멤버 조회 | `query/` |
-| `user` | 사용자 정보 | `mutation/`, `query/` |
-| `billing` | 결제 | `mutation/` |
+| `sign-in` | 로그인 | `model/`, `mutation/` |
 
 ## widgets/ — 위젯 레이어
 
@@ -191,24 +172,19 @@ widgets/member/table/model/
 └── member-table.util.ts           # 유틸 함수
 ```
 
-### 현재 Widget 목록
+### 템플릿에 들어 있는 Widget
 
 | Widget | 설명 |
 | --- | --- |
-| `member/table` | 멤버 테이블 (데스크톱/모바일 반응형) |
-| `profile/modal` | 프로필 설정 모달 |
-| `invitation-modal` | 초대 모달 |
-| `organization-modal` | 조직 생성 모달 |
-| `layouts/footer` | 푸터 |
 | `layouts/provider` | 전역 Provider 조합 |
 
 ## 파일 분할 기준
 
 | 조건 | 액션 |
 | --- | --- |
-| 파일이 **100줄** 초과 | 분할 검토 |
+| 파일이 **150줄** 초과 | 분할 검토 |
 | 파일의 **책임이 2개 이상** | 분할 |
-| 관련 기능이 100줄 미만 | 한 파일에 유지 |
+| 관련 기능이 150줄 미만 | 한 파일에 유지 |
 
 ## 새 도메인 추가 가이드
 
@@ -254,14 +230,15 @@ widgets/<widget>/
 ```
 API 에러 발생
   → Axios Response Interceptor (401 토큰 갱신)
-  → MutationCache onError (shared/libs/query/mutation-cache.ts)
-  → ToastBridge (shared/libs/toast/toast-bridge.ts)
+  → MutationCache onError (shared/libs/api/query/mutation-cache.ts)
+  → ToastBridge (shared/libs/api/toast/toast-bridge.ts - design-system 템플릿. shadcn 은 sonner)
   → 토스트 UI 표시
 ```
 
 - Mutation 에러는 `MutationCache`에서 중앙 처리
-- 개별 mutation에서 `meta.errorMessage`로 커스텀 메시지 설정
-- `meta.showErrorToast: false`로 특정 mutation의 토스트 비활성화
+- `meta.errorMessage`를 지정한 mutation만 전역 에러 토스트를 띄움
+- `meta.skipGlobalErrorToast: true`로 특정 mutation의 토스트 비활성화
+- `meta.successMessage`로 성공 토스트
 
 ### 인증 흐름
 
@@ -276,9 +253,8 @@ API 에러 발생
 
 ```
 shared/libs/modal/
-├── modal.ts                 # 모달 등록/해제 API
-├── use-modal-store.ts       # Zustand 기반 모달 상태
-├── use-modal.ts             # 모달 사용 훅
-├── modal-renderer.tsx       # 전역 모달 렌더러
-└── modal-store.schema.ts    # 모달 타입 정의
+├── index.ts                 # 공개 API
+├── modal.store.ts           # Zustand 기반 모달 상태
+├── modal.renderer.tsx       # 전역 모달 렌더러
+└── modal.types.ts           # 모달 타입 정의
 ```
