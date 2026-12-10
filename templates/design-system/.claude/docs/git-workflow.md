@@ -26,7 +26,8 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 | Label | Description |
 | --- | --- |
 | `feat` | 추가 기능 개발 / 새로운 코드 추가 |
-| `fix` | 버그/에러 수정, 기능/코드 수정 |
+| `fix` | 기능/코드 수정 |
+| `bug` | 버그/에러 수정 |
 | `merge` | 브랜치 병합 |
 | `deploy` | 프로젝트 배포 / 관련 문서 작업 |
 | `docs` | 문서 추가/수정 |
@@ -34,6 +35,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 | `note` | 주석 추가/제거 |
 | `style` | 코드 스타일/구조 수정 |
 | `config` | 기초 설정 파일 / 의존성 / 라이브러리 관련 버전이나 파일 수정 |
+| `refactor` | 동작 변화 없는 구조 개선 |
 | `etc` | 기타 위에 해당하지 않는 경우 |
 | `tada` | 프로젝트 생성 |
 
@@ -153,8 +155,7 @@ git checkout -b feat/domain-name
 
 ### 3. 구현
 
-- CSS Modules 컨벤션 준수 (`style.module.scss`)
-- 디자인 토큰 사용 (`@bigtablet/design-system/scss/token`)
+- 스타일은 템플릿 방식 준수 - design-system: CSS Modules(`style.module.scss`) + 토큰(`@bigtablet/design-system/scss/token`) / shadcn: Tailwind CSS v4 + `cn()`
 - Feature-Sliced Design 아키텍처 준수
 
 ### 4. Commit
@@ -200,7 +201,7 @@ EOF
 
 - **수정이 필요한 코멘트**: 코드 수정 → 커밋·푸시 → 해당 코멘트에 답글(`반영했습니다`) → 스레드 resolve
 - **반영하지 않을 코멘트**: 이유를 답글로 남기고 리뷰어 판단을 기다린다 (임의 resolve 금지)
-- **본인 PR은 본인이 머지하지 않는다** — Approve 후 브랜치 생성자가 머지
+- **Approve 전에는 머지하지 않는다** — Approve 후 브랜치 생성자가 머지
 
 ### 7. Release PR 생성 (develop → main 배포 시)
 
@@ -251,4 +252,4 @@ EOF
 - **커밋 메시지는 반드시 영문 소문자 사용**
 - Approve 없이 병합 금지
 - 리뷰 코멘트는 답글로 응대 후 반영 완료 스레드만 resolve (임의 resolve 금지)
-- 본인 PR은 본인이 머지하지 않음 (브랜치 생성자가 Approve 후 머지)
+- Approve 전에는 머지하지 않음 (브랜치 생성자가 Approve 후 머지)

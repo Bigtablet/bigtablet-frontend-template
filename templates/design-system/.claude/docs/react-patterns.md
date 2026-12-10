@@ -6,9 +6,9 @@ React Query, Server/Client 컴포넌트 패턴 가이드입니다.
 
 | Type | Rule |
 | --- | --- |
-| Global state | **Zustand** (UI/client state: modal stack, toast ref) |
+| Global state | **Zustand** (UI/client state: modal stack) |
 | Server state | **TanStack Query** recommended |
-| Suspense | `suspense: true` recommended |
+| Suspense | `useSuspenseQuery` recommended (TanStack Query v5 는 `useQuery` 의 `suspense` 옵션이 없다) |
 | Error/Loading | `ErrorBoundary` + `Suspense` combination |
 
 ## Server Component vs Client Component
@@ -135,7 +135,7 @@ const MainComponent = () => {
 ### CustomSuspense 사용
 
 ```typescript
-import CustomSuspense from "src/shared/ui/custom-suspense";
+import CustomSuspense from "src/shared/ui/custom-suspense"; // 템플릿 미포함 - 프로젝트에서 직접 만든다
 
 <CustomSuspense fallback={<TableSkeleton />}>
   <DataTable />
@@ -156,7 +156,7 @@ import CustomSuspense from "src/shared/ui/custom-suspense";
 Next.js API Routes를 프록시로 사용하는 패턴:
 
 1. Axios `baseURL`을 `/api`로 설정
-2. `src/app/api/[...path]/route.ts`가 실제 서버로 요청을 전달
+2. `src/app/api/[...path]/route.ts`(템플릿 미포함, 직접 추가)가 실제 서버로 요청을 전달
 3. 토큰은 HttpOnly 쿠키로 서버에서만 관리 (`js-cookie` 미사용)
 4. 클라이언트에서 토큰 값이 노출되지 않음
 
