@@ -55,22 +55,21 @@ const handleSubmit = () => {
 
 - **중복 코드 금지**: 동일한 로직이 2곳 이상에서 반복되면 유틸 함수나 커스텀 훅으로 추출
 - **Single Source of Truth**: 상수, 라벨 매핑 등은 한 곳에서만 정의
-  - Role/Type 라벨: `src/entities/member/util/member.util.ts`
-  - 검증 패턴: `src/entities/signin/model/auth.model.ts`
+  - 예: 토큰 키 상수 → `src/entities/sign-in/constants/sign-in.constants.ts`
 
 ## Naming Conventions
 
 | Type | Pattern | Example |
 | --- | --- | --- |
 | Component | `index.tsx` | `src/widgets/sidebar/index.tsx` |
-| Hook | `use-<name>.ts` | `src/features/signin/model/use-signin.ts` |
-| Store (Zustand) | `use-<name>.store.ts` | `src/shared/libs/modal/use-modal.store.ts` |
-| Utility | `<name>.util.ts` | `src/shared/libs/date.util.ts` |
-| Schema/Types | `<name>.schema.ts` | `src/entities/signin/schema/signin.schema.ts` |
-| Constants | `<name>.constants.ts` | `src/entities/signin/constants/signin.constants.ts` |
-| Query/Mutation Keys | `<domain>.keys.ts` | `src/entities/member/query/member.keys.ts` |
-| API | `<name>.api.ts` | `src/entities/signin/api/signin.api.ts` |
-| API Schema | `<name>.schema.ts` | `src/entities/member/api/api.schema.ts` |
+| Hook | `use-<name>.ts` | `src/features/sign-in/model/use-sign-in.ts` |
+| Store (Zustand) | `<name>.store.ts` | `src/shared/libs/modal/modal.store.ts` |
+| Utility | `<name>.util.ts` | `src/shared/libs/api/axios/error/error.util.ts` |
+| Schema/Types | `<name>.schema.ts` | `src/entities/sign-in/schema/sign-in.schema.ts` |
+| Constants | `<name>.constants.ts` | `src/entities/sign-in/constants/sign-in.constants.ts` |
+| Query/Mutation Keys | `keys.ts` (각 `query/` · `mutation/` 폴더) | `src/features/sign-in/mutation/keys.ts` |
+| API | `<name>.api.ts` | `src/entities/sign-in/api/sign-in.api.ts` |
+| API Schema | `<name>.schema.ts` | `src/entities/<domain>/api/api.schema.ts` (템플릿 미포함) |
 | Style | `style.module.scss` | Component-level styles |
 | Index export | `index.ts` | Only create when 3+ files in folder |
 
@@ -160,10 +159,10 @@ export type SigninSchema = z.infer<typeof signinSchema>;
 
 ### API with Zod Parsing
 
-Use `src/shared/libs/api/zod/zod.util.ts` utilities for API response parsing:
+Use `src/shared/libs/api/zod` utilities for API response parsing:
 
 ```typescript
-import { getParsed } from "src/shared/libs/api/zod/zod.util";
+import { getParsed } from "src/shared/libs/api/zod";
 import { memberListResponseSchema } from "./member.schema";
 
 export const getMemberListApi = async (params: MemberListParams): Promise<MemberSchema[]> => {
@@ -186,7 +185,10 @@ export const getMemberListApi = async (params: MemberListParams): Promise<Member
  * @returns 인증 응답 데이터 (`AuthResponseSchema`)
  */
 export const postSigninApi = async (signin: SigninSchema): Promise<AuthResponseSchema> => {
-  const { data } = await axios.post<AuthResponseSchema>(`${SERVER_URL}/auth/sign-in`, signin);
+  // 로그인 401 은 호출부가 직접 처리한다 - 인터셉터의 /signin 이동을 건너뛴다
+  const { data } = await BigtabletAxios.post<AuthResponseSchema>("/auth/sign-in", signin, {
+    skipUnauthorizedRedirect: true,
+  });
   return data;
 };
 ```

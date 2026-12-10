@@ -26,7 +26,8 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 | Label | Description |
 | --- | --- |
 | `feat` | 추가 기능 개발 / 새로운 코드 추가 |
-| `fix` | 버그/에러 수정, 기능/코드 수정 |
+| `fix` | 기능/코드 수정 |
+| `bug` | 버그/에러 수정 |
 | `merge` | 브랜치 병합 |
 | `deploy` | 프로젝트 배포 / 관련 문서 작업 |
 | `docs` | 문서 추가/수정 |
@@ -34,6 +35,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
 | `note` | 주석 추가/제거 |
 | `style` | 코드 스타일/구조 수정 |
 | `config` | 기초 설정 파일 / 의존성 / 라이브러리 관련 버전이나 파일 수정 |
+| `refactor` | 동작 변화 없는 구조 개선 |
 | `etc` | 기타 위에 해당하지 않는 경우 |
 | `tada` | 프로젝트 생성 |
 
@@ -52,7 +54,7 @@ label/domain
 - Approve가 내려지기 전에 해당 Pull Request는 병합하지 않음
 - 병합 커밋 메시지: `merge: branch-name`
   - 예) fix/auth 브랜치 병합 → `merge: fix/auth`
-- Develop → Main 배포: `merge: release [version]`
+- Develop → Main 배포: PR 제목 `release/v버전`, 머지 커밋 `merge: release/v버전`
 
 ## Pull Request
 
