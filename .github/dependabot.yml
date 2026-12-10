@@ -13,9 +13,9 @@ updates:
       prefix: "config"
     labels: ["dependencies", "dependabot"]
     reviewers:
-      - qtaghdi
+      - 8954sood
     assignees:
-      - qtaghdi
+      - 8954sood
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -29,6 +29,6 @@ updates:
       prefix: "deploy"
     labels: ["dependencies", "dependabot"]
     reviewers:
-      - qtaghdi
+      - 8954sood
     assignees:
-      - qtaghdi
+      - 8954sood
