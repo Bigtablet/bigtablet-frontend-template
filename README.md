@@ -35,12 +35,12 @@ pnpm create @bigtablet/frontend my-app
 #### 대화형 프롬프트 예시
 
 ```
-◆  프로젝트 이름을 입력하세요
+◆  프로젝트 이름을 입력하세요:
 │  my-app
 │
-◆  디자인 시스템을 선택하세요
-│  ● @bigtablet/design-system  (Bigtablet 공식 디자인 시스템, SCSS 기반)
-│  ○ shadcn/ui                 (Tailwind CSS + Radix UI 기반)
+◆  템플릿을 선택하세요:
+│  ● @bigtablet/design-system  (Bigtablet 사내 컴포넌트 (SCSS))
+│  ○ shadcn/ui                 (Tailwind CSS v4 + Radix UI)
 └
 ```
 
@@ -131,7 +131,17 @@ commitlint + Husky를 통해 커밋 메시지 형식을 강제합니다.
 <type>: <subject>
 ```
 
-허용 타입: `feat`, `fix`, `bug`, `merge`, `deploy`, `docs`, `delete`, `note`, `style`, `config`, `chore`, `test`, `etc`, `tada`
+허용 타입: `feat`, `fix`, `bug`, `merge`, `deploy`, `docs`, `delete`, `note`, `style`, `config`, `refactor`, `etc`, `tada`
+
+헤더(첫 줄)는 영어로만 씁니다. 한글이 들어가면 commitlint 가 거부합니다.
+
+### 릴리즈
+
+작업 브랜치는 `develop` 입니다. `develop` → `main` PR(제목 `release/v버전`)을 머지하면 `.github/workflows/deploy.yml` 이 semantic-release 를 실행합니다.
+
+- 버전은 커밋 타입으로 정해집니다(`.releaserc.json`). 릴리즈가 나가지 않는 타입만 있으면 배포되지 않습니다
+- npm 배포는 OIDC trusted publishing 이라 저장소 시크릿이 필요 없습니다. npm 패키지 설정의 trusted publisher 가 이 저장소 · 워크플로를 가리켜야 합니다
+- 릴리즈 후 봇이 `deploy: x.y.z` 커밋(CHANGELOG.md · package.json · pnpm-lock.yaml)과 태그 `x.y.z` 를 `main` 에 푸시합니다. 이 커밋은 `develop` 에 자동으로 돌아오지 않습니다
 
 ---
 

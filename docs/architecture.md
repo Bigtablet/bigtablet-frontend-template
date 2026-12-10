@@ -4,7 +4,7 @@
 프론트엔드 아키텍처와 핵심 설계 원칙을 설명합니다.
 
 본 문서는 **구현 세부 코드보다는 구조와 의도**를 중심으로 하며,  
-실제 코드 작성 규칙은 별도의 conventions 문서를 따릅니다.
+실제 코드 작성 규칙은 각 템플릿의 `.claude/docs/code-style.md` · `react-patterns.md` 를 따릅니다.
 
 ---
 
@@ -119,8 +119,8 @@ Shared → Entities → Features → Processes → Widgets → App
 
 ### 기본 원칙
 
-- Axios를 직접 사용하지 않습니다.
-- 모든 서버 응답은 Zod 스키마로 검증합니다.
+- Axios를 직접 사용하지 않는 것이 원칙입니다(`src/shared/libs/api/zod` 의 `getParsed` · `postParsed` 등 사용).
+- 서버 응답은 Zod 스키마로 검증하는 것이 원칙입니다. 템플릿의 샘플 `signinApi` · `postGcpUploadApi` 는 아직 이를 따르지 않습니다.
 - HTTP 메서드별 공통 API 함수만 사용합니다.
 - 에러는 공통 파서를 통해 변환합니다.
 
@@ -165,7 +165,7 @@ Shared → Entities → Features → Processes → Widgets → App
 
 ## UI 아키텍처
 
-- 모든 UI는 Bigtablet Design System을 기준으로 구현합니다.
+- UI는 선택한 템플릿에 따라 Bigtablet Design System(SCSS 토큰) 또는 shadcn/ui(Tailwind CSS v4)를 기준으로 구현합니다.
 - 임의의 색상, 간격, 폰트 값 사용은 지양합니다.
 - 디자인 토큰을 통해 UI 일관성을 유지합니다.
 
@@ -189,5 +189,4 @@ Shared → Entities → Features → Processes → Widgets → App
 ## 문서 간 관계
 
 - 본 문서는 구조와 설계 의도를 설명합니다.
-- 구체적인 코드 작성 규칙은 conventions 문서를 따릅니다.
-- 신규 합류자는 onboarding 문서를 먼저 참고합니다.
+- 구체적인 코드 작성 규칙은 각 템플릿의 `.claude/docs/` 문서를 따릅니다.
