@@ -1,3 +1,5 @@
+## [1.8.3](https://github.com/Bigtablet/bigtablet-frontend-template/compare/1.8.2...1.8.3) (2026-12-10)
+
 ## [1.8.2](https://github.com/Bigtablet/bigtablet-frontend-template/compare/1.8.1...1.8.2) (2026-11-02)
 
 
