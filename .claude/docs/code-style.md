@@ -182,7 +182,10 @@ export const getMemberListApi = async (params: MemberListParams): Promise<Member
  * @returns 인증 응답 데이터 (`AuthResponseSchema`)
  */
 export const postSigninApi = async (signin: SigninSchema): Promise<AuthResponseSchema> => {
-  const { data } = await BigtabletAxios.post<AuthResponseSchema>("/auth/sign-in", signin);
+  // 로그인 401 은 호출부가 직접 처리한다 - 인터셉터의 /signin 이동을 건너뛴다
+  const { data } = await BigtabletAxios.post<AuthResponseSchema>("/auth/sign-in", signin, {
+    skipUnauthorizedRedirect: true,
+  });
   return data;
 };
 ```
