@@ -45,9 +45,7 @@ src/
 ├── app/          # Next.js pages and layouts
 ├── shared/       # Common UI / libs / tokens
 │   ├── libs/
-│   │   ├── api/
-│   │   └── zod/      # Zod parsing utilities (parsedZod)
-│   ├── ui/
+│   │   └── api/      # axios · cookie · gcp · query · zod (getParsed etc.)
 │   └── hooks/
 ├── entities/     # Domain layer (CRUD logic + data structures)
 │   └── <domain>/
@@ -66,8 +64,7 @@ src/
 │       ├── ui/
 │       ├── model/
 │       └── style.module.scss
-├── processes/    # Complex cross-feature flows (if needed)
-└── test/
+└── processes/    # Complex cross-feature flows (if needed)
 ```
 
 ### Query/Mutation Separation Rules
@@ -75,8 +72,8 @@ src/
 | Type | Location | Example |
 | --- | --- | --- |
 | `useQuery`, `useSuspenseQuery` | `query/` folder | `member.query.ts` |
-| `useMutation` | `mutation/` folder | `auth.mutation.ts` |
-| Business logic hooks | `model/` folder | `use-signin.ts` |
+| `useMutation` | `mutation/` folder | `sign-in.mutation.ts` |
+| Business logic hooks | `model/` folder | `use-sign-in.ts` |
 
 **File Split Criteria:**
 - Split when a file exceeds **150 lines**
@@ -117,7 +114,7 @@ BFF(Backend for Frontend) 패턴을 사용할 경우:
 | Document | Contents |
 | --- | --- |
 | [code-style.md](.claude/docs/code-style.md) | 코드 스타일, 네이밍 컨벤션, JSDoc 가이드 |
-| [design-system.md](.claude/docs/design-system.md) | SCSS 토큰, 컴포넌트 가이드, 반응형 디자인 |
+| [design-system.md](.claude/docs/design-system.md) | DS 사용 규칙 요약 (정본은 `node_modules/@bigtablet/design-system/docs/AGENT_GUIDE.md`) |
 | [react-patterns.md](.claude/docs/react-patterns.md) | React Query, Server/Client 컴포넌트 패턴 |
 | [git-workflow.md](.claude/docs/git-workflow.md) | Git 컨벤션, 브랜치 전략, PR 워크플로우 |
 
@@ -134,7 +131,7 @@ BFF(Backend for Frontend) 패턴을 사용할 경우:
 
 - SCSS with `@bigtablet/design-system/scss/token`
 - Import: `@use "@bigtablet/design-system/scss/token" as token;`
-- Responsive: `mobile`, `tablet`, `desktop` mixins
+- Responsive: `compact`, `medium`, `expanded`, `large` mixins (min-width: `from_medium` etc.)
 
 ### Git Summary (⚠️ 필수 준수)
 
@@ -161,5 +158,5 @@ BFF(Backend for Frontend) 패턴을 사용할 경우:
   ```
 - **PR 제목 = 브랜치명** (설명문 아님, 예: `fix/detail-page-pagination`)
 - **Review 응대**: 리뷰 코멘트에 답글(`gh api repos/{owner}/{repo}/pulls/<n>/comments/<id>/replies`) 후 반영 완료 스레드 resolve(GraphQL `resolveReviewThread`); 리뷰어 멘션 `gh pr edit <n> --add-reviewer <id>`. 자세히는 [git-workflow.md](.claude/docs/git-workflow.md)
-- **본인 PR 본인 머지 금지** (Approve 후 브랜치 생성자가 머지)
+- **Approve 전 머지 금지** (Approve 후 브랜치 생성자가 머지)
 - **Release PR**: `develop → main` 배포 시 title = `release/v버전`, base = `main`

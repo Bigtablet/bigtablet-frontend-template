@@ -6,9 +6,9 @@ React Query, Server/Client 컴포넌트 패턴 가이드입니다.
 
 | Type | Rule |
 | --- | --- |
-| Global state | TBD |
+| Global state | **Zustand** (UI/client state: modal stack) |
 | Server state | **TanStack Query** recommended |
-| Suspense | `suspense: true` recommended |
+| Suspense | `useSuspenseQuery` recommended (TanStack Query v5 는 `useQuery` 의 `suspense` 옵션이 없다) |
 | Error/Loading | `ErrorBoundary` + `Suspense` combination |
 
 ## Server Component vs Client Component
@@ -155,7 +155,6 @@ import CustomSuspense from "src/shared/ui/custom-suspense";
 | --- | --- |
 | Server URL | In `.env` file |
 | Next.js | `NEXT_PUBLIC_SERVER_URL` |
-| Vite-based | `VITE_SERVER_URL` |
 
 ## Best Practices Reference
 

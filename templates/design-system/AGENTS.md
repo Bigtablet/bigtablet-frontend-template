@@ -12,7 +12,7 @@ AI 에이전트를 위한 프로젝트 가이드라인입니다.
 | --- | --- |
 | [CLAUDE.md](./CLAUDE.md) | 프로젝트 개요, 아키텍처, 명령어 |
 | [.claude/docs/code-style.md](.claude/docs/code-style.md) | 코드 스타일, 네이밍 컨벤션 |
-| [.claude/docs/design-system.md](.claude/docs/design-system.md) | SCSS 토큰, 컴포넌트 가이드 |
+| [.claude/docs/design-system.md](.claude/docs/design-system.md) | DS 사용 규칙 요약 (정본은 패키지 안 `docs/AGENT_GUIDE.md`) |
 | [.claude/docs/react-patterns.md](.claude/docs/react-patterns.md) | React Query, Server/Client 패턴 |
 | [.claude/docs/git-workflow.md](.claude/docs/git-workflow.md) | Git 컨벤션, PR 워크플로우 |
 
