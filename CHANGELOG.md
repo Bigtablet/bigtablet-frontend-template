@@ -1,3 +1,10 @@
+## [1.8.4](https://github.com/Bigtablet/bigtablet-frontend-template/compare/1.8.3...1.8.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* let generated projects install and build on pnpm 11+ ([909bfe9](https://github.com/Bigtablet/bigtablet-frontend-template/commit/909bfe9ff48aa39a1fc83311eaae8f3927427af2))
+
 ## [1.8.3](https://github.com/Bigtablet/bigtablet-frontend-template/compare/1.8.2...1.8.3) (2026-12-10)
 
 ## [1.8.2](https://github.com/Bigtablet/bigtablet-frontend-template/compare/1.8.1...1.8.2) (2026-11-02)
