@@ -7,3 +7,8 @@ packages:
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
     - "@bigtablet/*"
+
+# pnpm 11 부터 허용 목록에 없는 의존성의 설치 스크립트는 설치를 멈춘다(ERR_PNPM_IGNORED_BUILDS).
+# sass 가 쓰는 파일 감시 모듈이다.
+allowBuilds:
+    "@parcel/watcher": true
