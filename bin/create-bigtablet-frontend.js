@@ -130,13 +130,12 @@ var scaffoldProject = async (projectName, templateName, packageManagerInfo) => {
     fs3.writeFileSync(path3.join(targetDirectory, ".gitignore"), GITIGNORE_CONTENT);
     fs3.writeFileSync(path3.join(targetDirectory, ".env.example"), "NEXT_PUBLIC_SERVER_URL=\n");
     const packageJsonPath = path3.join(targetDirectory, "package.json");
-    const packageJsonContent = fs3.readFileSync(packageJsonPath, "utf8");
-    fs3.writeFileSync(packageJsonPath, packageJsonContent.replace("__PROJECT_NAME__", projectName));
+    const packageJson = JSON.parse(fs3.readFileSync(packageJsonPath, "utf8"));
+    packageJson.name = projectName;
     if (packageManagerInfo.version) {
-      const packageJson = JSON.parse(fs3.readFileSync(packageJsonPath, "utf8"));
       packageJson.packageManager = `${packageManagerInfo.name}@${packageManagerInfo.version}`;
-      fs3.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, "	") + "\n");
     }
+    fs3.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, "	") + "\n");
     const template = findTemplate(templateName);
     if (template?.afterScaffold) {
       await template.afterScaffold(targetDirectory);
