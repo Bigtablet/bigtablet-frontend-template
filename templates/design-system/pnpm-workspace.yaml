@@ -7,6 +7,17 @@ packages:
 minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
     - "@bigtablet/*"
+    # Next.js 16.5.2 보안 릴리스만 예외로 바로 받는다 - 2026-12-17 이후에는 아래 줄들을 지워도 된다.
+    - "next@16.5.2"
+    - "@next/env@16.5.2"
+    - "@next/swc-darwin-arm64@16.5.2"
+    - "@next/swc-darwin-x64@16.5.2"
+    - "@next/swc-linux-arm64-gnu@16.5.2"
+    - "@next/swc-linux-arm64-musl@16.5.2"
+    - "@next/swc-linux-x64-gnu@16.5.2"
+    - "@next/swc-linux-x64-musl@16.5.2"
+    - "@next/swc-win32-arm64-msvc@16.5.2"
+    - "@next/swc-win32-x64-msvc@16.5.2"
 
 # pnpm 11 부터 허용 목록에 없는 의존성의 설치 스크립트는 설치를 멈춘다(ERR_PNPM_IGNORED_BUILDS).
 # sass 가 쓰는 파일 감시 모듈이다.
